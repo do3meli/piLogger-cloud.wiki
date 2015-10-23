@@ -23,17 +23,22 @@ This document describes how servers for running the piLogger-Cloud should be ins
 
 ## MySQL Server
 
-1. Change bind-address to 0.0.0.0 in the mysql config file
+1. Install MySQL Server
+   ```
+   sudo apt-get install mysql-server
+   ```
+
+2. Change bind-address to 0.0.0.0 in the mysql config file
    ```
    sudo vi /etc/mysql/my.cnf 
    ```
    
-2. Create a database users for each web server
+3. Create a database users for each web server
    ```
    CREATE USER 'piweb1'@'172.31.18.178' IDENTIFIED BY 'l6zCpm7Ad6fcY3OP3Wg2';
    ```
 
-3. Grant permission to each web user on the database
+4. Grant permission to each web user on the database
    ```
    GRANT ALL PRIVILEGES ON piCloudDB.* TO 'piweb1'@'172.31.18.178';
    ```
