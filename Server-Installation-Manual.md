@@ -165,6 +165,12 @@ This document describes how servers for running the piLogger-Cloud should be ins
    ```
    sudo vi /etc/cassandra/cassandra.yaml
    ```
+   In particular make sure you have set the following attributes correctly:
+   * `cluster_name`
+   * `seeds`
+   * `listen_address`
+   * `rpc_address`
+   * `endpoint_snitch`
 
 7. Create an empty new Cassandra keyspace
    ```
