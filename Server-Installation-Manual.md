@@ -91,6 +91,7 @@ This document describes how servers for running the piLogger-Cloud should be ins
    sudo vi /etc/apache2/sites-available/piLogger-cloud-frontend.conf
    sudo vi /etc/apache2/sites-available/piLogger-cloud-rest.conf
    ```
+   As a reference here are some working virtual host config files available: [[Apache Virtual Host Config]]
 
 7. Create links in `/var/www/`
    ```
