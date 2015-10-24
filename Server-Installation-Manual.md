@@ -73,16 +73,11 @@ This document describes how servers for running the piLogger-Cloud should be ins
    sudo service apache2 restart
    ```
 
-4. Install repositories
+4. Install repository
    ```
    cd
-   git clone https://github.com/do3meli/piLogger-cloud-frontend.git
-   cd piLogger-cloud-frontend
-   composer install
-   
-   cd
-   git clone https://github.com/do3meli/piLogger-cloud-rest.git
-   cd piLogger-cloud-rest
+   git clone https://github.com/do3meli/piLogger-cloud.git
+   cd piLogger-cloud
    composer install
    ```
 
@@ -91,7 +86,7 @@ This document describes how servers for running the piLogger-Cloud should be ins
    sudo a2dissite 000-default.conf
    ```
 
-6. Create a virtual server config file
+6. Create two virtual server config files
    ```
    sudo vi /etc/apache2/sites-available/piLogger-cloud-frontend.conf
    sudo vi /etc/apache2/sites-available/piLogger-cloud-rest.conf
@@ -101,8 +96,8 @@ This document describes how servers for running the piLogger-Cloud should be ins
    ```
    sudo rm -rf /var/www/html
    cd /var/www
-   sudo ln -s /home/ubuntu/piLogger-cloud-rest/src/ piLogger-cloud-rest
-   sudo ln -s /home/ubuntu/piLogger-cloud-frontend/src/ piLogger-cloud-frontend
+   sudo ln -s /home/ubuntu/piLogger-cloud/src/api piLogger-cloud-rest
+   sudo ln -s /home/ubuntu/piLogger-cloud/src/www piLogger-cloud-frontend
    ```
 
 8. Enable the newly created sites in Apache
@@ -114,16 +109,14 @@ This document describes how servers for running the piLogger-Cloud should be ins
 
 9. Configure MySQL Settings in both config.ini files
    ```
-   cd /home/ubuntu/piLogger-cloud-frontend/
-   cp sample.config.ini config.ini
-   cd /home/ubuntu/piLogger-cloud-rest/
+   cd /home/ubuntu/piLogger-cloud/config
    cp sample.config.ini config.ini
    ```
    
 10. Install and build the Cassandra C++ Driver
    ```
    sudo apt-get install git g++ make cmake libuv-dev libssl-dev php5 php5-dev libgmp-dev libpcre3-dev
-   cd /home/ubuntu/piLogger-cloud-rest/vendor/datastax/php-driver/
+   cd /home/ubuntu/piLogger-cloud/vendor/datastax/php-driver/
    git submodule update --init
    cd ext
    sudo ./install.sh
