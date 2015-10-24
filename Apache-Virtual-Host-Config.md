@@ -51,8 +51,7 @@ In order to have a virtual host for the backend and one for the rest api you wil
 		Header set Access-Control-Allow-Origin "*"
 		Header set Cache-Control "no-cache"
 		AllowOverride All
-		Order allow,deny
-		Allow from all
+		Require all granted
 		RewriteEngine On
 		RewriteCond %{REQUEST_FILENAME} !-f
 		RewriteRule ^ index.php [QSA,L]
