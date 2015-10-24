@@ -165,3 +165,20 @@ This document describes how servers for running the piLogger-Cloud should be ins
    ```
    sudo vi /etc/cassandra/cassandra.yaml
    ```
+
+7. Create an empty new Cassandra keyspace
+   ```
+   CREATE KEYSPACE piclouddb WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '2'}  AND durable_writes = true;
+   ```
+   Depending on the amount of nodes in the Cassandra cluster you will have to adjust the `replication_factor`.
+
+8. Create the Cassandra table in the newly created keyspace
+   ```
+   CREATE TABLE piclouddb.sensordata (
+      sensor_id text,
+      day text,
+      probe_time timestamp,
+      probe_value float,
+      PRIMARY KEY ((sensor_id, day), probe_time)
+   )
+   ```
