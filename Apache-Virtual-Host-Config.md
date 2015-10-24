@@ -16,8 +16,7 @@ In order to have a virtual host for the backend and one for the rest api you wil
 	<Directory "/var/www/piLogger-cloud-frontend">
 		Options FollowSymLinks
 		AllowOverride All
-		Order allow,deny
-		Allow from all
+		Require all granted
 		RewriteEngine On
 		RewriteCond %{REQUEST_FILENAME} !-f
 		RewriteRule ^ index.php [QSA,L]
