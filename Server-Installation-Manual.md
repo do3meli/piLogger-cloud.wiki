@@ -52,6 +52,7 @@ This document describes how servers for running the piLogger-Cloud should be ins
    ```
    mysqldump -u root -p piCloudDB > backup.sql
    ```
+   or create some empty tables as described in [[MySQL Database Schema]]
 
 ## Web Server
 
