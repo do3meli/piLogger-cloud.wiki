@@ -32,15 +32,25 @@ This document describes how servers for running the piLogger-Cloud should be ins
    ```
    sudo vi /etc/mysql/my.cnf 
    ```
-   
-3. Create a database users for each web server
+
+3. create a new empty database
+   ```
+   CERATE DATABASE piCloudDB;
+   ```  
+
+4. Create a database users for each web server
    ```
    CREATE USER 'piweb1'@'172.31.18.178' IDENTIFIED BY 'l6zCpm7Ad6fcY3OP3Wg2';
    ```
 
-4. Grant permission to each web user on the database
+5. Grant permission to each web user on the database
    ```
    GRANT ALL PRIVILEGES ON piCloudDB.* TO 'piweb1'@'172.31.18.178';
+   ```
+
+6. fill the database with some data
+   ```
+   mysqldump -u root -p piCloudDB > backup.sql
    ```
 
 ## Web Server
