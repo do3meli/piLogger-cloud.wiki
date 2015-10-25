@@ -86,25 +86,22 @@ This document describes how servers for running the piLogger-Cloud should be ins
    sudo a2dissite 000-default.conf
    ```
 
-6. Create two virtual server config files
+6. Create an apache virtual host config files
    ```
-   sudo vi /etc/apache2/sites-available/piLogger-cloud-frontend.conf
-   sudo vi /etc/apache2/sites-available/piLogger-cloud-rest.conf
+   sudo vi /etc/apache2/sites-available/piLogger-cloud.conf
    ```
-   As a reference here are some working virtual host config files available: [[Apache Virtual Host Config]]
+   As a reference here is a working virtual host config files available: [[Apache Virtual Host Config]]
 
 7. Create links in `/var/www/`
    ```
    sudo rm -rf /var/www/html
    cd /var/www
-   sudo ln -s /home/ubuntu/piLogger-cloud/src/api piLogger-cloud-rest
-   sudo ln -s /home/ubuntu/piLogger-cloud/src/www piLogger-cloud-frontend
+   sudo ln -s /home/ubuntu/piLogger-cloud/ piLogger-cloud
    ```
 
 8. Enable the newly created sites in Apache
    ```
-   sudo a2ensite piLogger-cloud-rest
-   sudo a2ensite piLogger-cloud-frontend
+   sudo a2ensite piLogger-cloud
    sudo service apache2 restart
    ```
 
