@@ -1,64 +1,52 @@
 #Apache Virtual Host Config
-In order to have a virtual host for the backend and one for the rest api you will need to configure two different Apache virtual hosts. The below two example files can be used as references for the setup:
+In order to have a virtual host that handles all requests to the web server correctly you will have to use some special configuration parameters. The below example file can be used as references for the setup:
 
-**piLogger-cloud-frontend.conf**
+**piLogger-cloud.conf**
 ```
 <VirtualHost *:80>
 
 	ServerName pilogger.net
-	ServerAlias www.pilogger.net
+        ServerAlias www.pilogger.net
+        ServerAlias api.pilogger.net
+
 	ServerAdmin webmaster@dominicschlegel.ch
-	DocumentRoot /var/www/piLogger-cloud-frontend
+	DocumentRoot /home/ubuntu/piLogger-cloud/src/www
 
-	Alias /img /home/ubuntu/piLogger-cloud/public/img/
-	Alias /js /home/ubuntu/piLogger-cloud/public/js/
+        Alias /img /home/ubuntu/piLogger-cloud/public/img/
+        Alias /js /home/ubuntu/piLogger-cloud/public/js/
+        Alias /api /home/ubuntu/piLogger-cloud/src/api
 
-	<Directory "/var/www/piLogger-cloud-frontend">
+	<Directory "/home/ubuntu/piLogger-cloud/src/www">
 		Options FollowSymLinks
-		AllowOverride All
-		Require all granted
+                AllowOverride All
+                Require all granted
 		RewriteEngine On
 		RewriteCond %{REQUEST_FILENAME} !-f
 		RewriteRule ^ index.php [QSA,L]
-	</Directory>
+        </Directory>
 
-	<Directory "/home/ubuntu/piLogger-cloud/public/img/">
-		Require all granted
-	</Directory> 
+        <Directory "/home/ubuntu/piLogger-cloud/src/api">
+                Options FollowSymLinks
+                Header set Access-Control-Allow-Origin "*"
+                Header set Cache-Control "no-cache"
+                AllowOverride All
+                Require all granted
+                RewriteEngine On
+                RewriteBase /api/
+                RewriteCond %{REQUEST_FILENAME} !-f
+                RewriteRule ^ index.php [QSA,L]
+        </Directory>
 
-	<Directory "/home/ubuntu/piLogger-cloud/public/js/">
-		Require all granted
-	</Directory>
+        <Directory "/home/ubuntu/piLogger-cloud/public/img/">
+                Require all granted
+        </Directory> 
 
-	ErrorLog ${APACHE_LOG_DIR}/www.pilogger.net-error.log
-	CustomLog ${APACHE_LOG_DIR}/www.pilogger.net-access.log combined
+        <Directory "/home/ubuntu/piLogger-cloud/public/js/">
+                Require all granted
+        </Directory>
 
-</VirtualHost>
-
-```
-
-**piLogger-cloud-rest.conf**
-```
-<VirtualHost *:80>
-
-	ServerName api.pilogger.net
-	ServerAlias api.pilogger.net
-	ServerAdmin webmaster@dominicschlegel.ch
-	DocumentRoot /var/www/piLogger-cloud-rest
-
-	<Directory "/var/www/piLogger-cloud-rest">
-		Options FollowSymLinks
-		Header set Access-Control-Allow-Origin "*"
-		Header set Cache-Control "no-cache"
-		AllowOverride All
-		Require all granted
-		RewriteEngine On
-		RewriteCond %{REQUEST_FILENAME} !-f
-		RewriteRule ^ index.php [QSA,L]
-	</Directory>
-
-	ErrorLog ${APACHE_LOG_DIR}/api.pilogger.net-error.log
-	CustomLog ${APACHE_LOG_DIR}/api.pilogger.net-access.log combined
+	ErrorLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-error.log
+	CustomLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-access.log combined
 
 </VirtualHost>
 ```
