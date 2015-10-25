@@ -5,24 +5,24 @@ In order to have a virtual host that handles all requests to the web server corr
 ```
 <VirtualHost *:80>
 
-	ServerName pilogger.net
+        ServerName pilogger.net
         ServerAlias www.pilogger.net
         ServerAlias api.pilogger.net
 
-	ServerAdmin webmaster@dominicschlegel.ch
-	DocumentRoot /home/ubuntu/piLogger-cloud/src/www
+        ServerAdmin webmaster@dominicschlegel.ch
+        DocumentRoot /home/ubuntu/piLogger-cloud/src/www
 
         Alias /img /home/ubuntu/piLogger-cloud/public/img/
         Alias /js /home/ubuntu/piLogger-cloud/public/js/
         Alias /api /home/ubuntu/piLogger-cloud/src/api
 
-	<Directory "/home/ubuntu/piLogger-cloud/src/www">
-		Options FollowSymLinks
+        <Directory "/home/ubuntu/piLogger-cloud/src/www">
+                Options FollowSymLinks
                 AllowOverride All
                 Require all granted
-		RewriteEngine On
-		RewriteCond %{REQUEST_FILENAME} !-f
-		RewriteRule ^ index.php [QSA,L]
+                RewriteEngine On
+                RewriteCond %{REQUEST_FILENAME} !-f
+                RewriteRule ^ index.php [QSA,L]
         </Directory>
 
         <Directory "/home/ubuntu/piLogger-cloud/src/api">
@@ -45,8 +45,8 @@ In order to have a virtual host that handles all requests to the web server corr
                 Require all granted
         </Directory>
 
-	ErrorLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-error.log
-	CustomLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-access.log combined
+        ErrorLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-error.log
+        CustomLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-access.log combined
 
 </VirtualHost>
 ```
