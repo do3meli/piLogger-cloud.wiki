@@ -39,9 +39,11 @@ CREATE TABLE IF NOT EXISTS `piCloudDB`.`graph` (
   `gid` INT(11) NOT NULL AUTO_INCREMENT,
   `name` VARCHAR(45) NULL DEFAULT NULL,
   `dataSinceDays` INT(11) NOT NULL,
+  `owner` INT(11) NOT NULL,
   PRIMARY KEY (`gid`),
   UNIQUE INDEX `name_UNIQUE` (`name` ASC),
   INDEX `view_idx` (`view` ASC),
+  CONSTRAINT `graph_owner` FOREIGN KEY (`owner`) REFERENCES `piCloudDB`.`user` (`uid`))
 ```
 **sensor table:**
 ```
