@@ -69,3 +69,13 @@ CREATE TABLE IF NOT EXISTS `piCloudDB`.`sensor2graph` (
   CONSTRAINT `graph` FOREIGN KEY (`graph`) REFERENCES `piCloudDB`.`graph` (`gid`),
   CONSTRAINT `sensor` FOREIGN KEY (`sensor`) REFERENCES `piCloudDB`.`sensor` (`sid`))
 ```
+**graph2view table:**
+```
+CREATE TABLE IF NOT EXISTS `piCloudDB`.`graph2view` (
+  `graph` INT(11) NOT NULL,
+  `view` INT(11) NOT NULL,
+  PRIMARY KEY (`graph`, `view`),
+  INDEX `graph2view_idx` (`graph` ASC),
+  CONSTRAINT `graph2view_graph` FOREIGN KEY (`graph`) REFERENCES `piCloudDB`.`graph` (`gid`),
+  CONSTRAINT `graph2view_view` FOREIGN KEY (`view`) REFERENCES `piCloudDB`.`cockpitview` (`cvid`))
+```
