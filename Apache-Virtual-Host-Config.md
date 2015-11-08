@@ -45,8 +45,8 @@ In order to have a virtual host that handles all requests to the web server corr
                 Require all granted
         </Directory>
 
-        ErrorLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-error.log
-        CustomLog ${APACHE_LOG_DIR}/%{SERVER_NAME}-access.log combined
+        ErrorLog ${APACHE_LOG_DIR}/piLogger.net-error.log
+        CustomLog ${APACHE_LOG_DIR}/piLogger.net-access.log combined
 
 </VirtualHost>
 ```
