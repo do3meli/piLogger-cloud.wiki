@@ -169,13 +169,18 @@ This document describes how servers for running the piLogger-Cloud should be ins
    * `rpc_address`
    * `endpoint_snitch`
 
-7. Create an empty new Cassandra keyspace
+7. Restart Cassandra again
+   ```
+   sudo service cassandra start
+   ```
+
+8. Create an empty new Cassandra keyspace
    ```
    CREATE KEYSPACE piclouddb WITH replication = {'class': 'SimpleStrategy', 'replication_factor': '2'}  AND durable_writes = true;
    ```
    Depending on the amount of nodes in the Cassandra cluster you will have to adjust the `replication_factor`.
 
-8. Create the Cassandra table in the newly created keyspace
+9. Create the Cassandra table in the newly created keyspace
    ```
    CREATE TABLE piclouddb.sensordata (
       sensor_id text,
